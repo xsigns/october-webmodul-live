@@ -1149,3 +1149,9 @@
 
 3.11.7:
     - Restzahlungsreferenzen enthalten wieder die Buchungsreferenz und bleiben pro Zahlungsversuch eindeutig
+
+3.11.8:
+    - Gestartete Zahlungen behalten ihre temporäre Buchung bei Navigation und Bereinigung
+    - Eigene laufende Zahlungen werden beim erneuten Buchungsabschluss erkannt
+    - Abgelaufene Hobex-Checkouts werden bei einer Belegungsprüfung nur nach bestätigtem Abbruch freigegeben
+    - update93.php
