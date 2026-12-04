@@ -485,11 +485,16 @@ class Plugin extends PluginBase
     {
         $schedule->call(function () {
             (new \Xsigns\Fewo\Classes\RestPaymentReconciliation())->checkOpen();
-        })->everyFiveMinutes();
-        $schedule->call(function ()
-        {
+        })->dailyAt('06:00')->timezone('Europe/Berlin')->when(function () {
+            return (bool) GlobalSettings::get('hobex_anz_rest', false);
+        });
+        $schedule->call(function () {
             SendCron::Mails();
-        })->everyFiveMinutes(); //twiceDaily(1, 13); everyFiveMinutes() //everyMinute(); //->daily();  //->everyMinute(); //->daily();
+        })->dailyAt('06:00')->timezone('Europe/Berlin')->when(function () {
+            return GlobalSettings::get('cronbefore', false)
+                || GlobalSettings::get('cronafter', false)
+                || GlobalSettings::get('cronbeforedeparture', false);
+        });
     }
 
     public function onRender()

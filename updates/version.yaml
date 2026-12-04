@@ -1155,3 +1155,6 @@
     - Eigene laufende Zahlungen werden beim erneuten Buchungsabschluss erkannt
     - Abgelaufene Hobex-Checkouts werden bei einer Belegungsprüfung nur nach bestätigtem Abbruch freigegeben
     - update93.php
+
+3.11.9:
+    - Zeitplanung für Cron-Mails und den Hobex-Restzahlungsabgleich verbessert.
