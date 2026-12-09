@@ -1158,3 +1158,6 @@
 
 3.11.9:
     - Zeitplanung für Cron-Mails und den Hobex-Restzahlungsabgleich verbessert.
+
+3.11.10:
+    - Zahlungsablauf bei Onlinebuchungen verbessert.

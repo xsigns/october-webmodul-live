@@ -11,6 +11,19 @@ window.fewoShowPaymentStep = function (data) {
     }
 };
 
+window.fewoShowPaymentNotice = function () {
+    var container = document.getElementById('btnend');
+    var slot = container.querySelector('#fewo-payment-notice');
+    var firstButton = container.querySelector('.fewo-btnzurueck, .fewo-btnend, #btnweiter6, #btnweiter7');
+    if (firstButton) {
+        firstButton.before(slot);
+    }
+    $(container).find('.fewo-btnend, #btnweiter6, #btnweiter7').show();
+    var notice = slot.querySelector('[role="alert"]');
+    notice.focus({preventScroll: true});
+    notice.scrollIntoView({block: 'center'});
+};
+
 $(function() {
 
     window.addEventListener('popstate', function(event) {

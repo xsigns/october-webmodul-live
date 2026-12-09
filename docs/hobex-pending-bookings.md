@@ -34,13 +34,22 @@ Auch eine wiederholte Vorprüfung erteilt keine zweite Zahlungsfreigabe.
 Ein Schutz bedeutet „Übermittlung freigegeben“, nicht „Hobex hat abgebucht“.
 Auch ein Browserabbruch direkt nach der Vorprüfung kann eine geschützte
 Z-Buchung zurücklassen. Fehlende Rückkehr, Timeout oder eine Fehlermeldung
-geben sie nicht unmittelbar frei. Ab Version 3.11.8 prüft eine spätere
+geben sie allein nicht frei. Meldet Hobex für den gespeicherten Checkout
+eine endgültige Nichtzahlung aus der Liste in `classes/HobexNonPayment.php`,
+prüft das Plugin die Händlerreferenz und die Zahlungsart DB. Betrag und Währung
+werden abgeglichen, wenn Hobex sie in der Ablehnung mitliefert. Einen
+expliziten Checkout-Abbruch ohne Transaktionsdaten ordnet das Plugin über die
+von Hobex zurückgegebene Checkout-ID zu. Bei Übereinstimmung entfernt
+es die zugehörige gestartete Z-Buchung vor der Weiterleitung auf die
+konfigurierte Fehlerseite. Der Gast kann dann sofort erneut buchen.
+Ab Version 3.11.8 prüft eine spätere
 Belegungsabfrage für dasselbe Objekt oder ein erneuter Abschlussversuch des
 Gastes gestartete Hobex-Checkouts, wenn die Buchung mindestens 35 Minuten alt
 ist. Pro Belegungsabfrage wird höchstens
 ein Checkout geprüft; derselbe Checkout wird frühestens nach fünf Minuten
-erneut abgefragt. Nur ein zugehöriges, endgültiges Abbruchergebnis von Hobex
-(100.396.101, 100.396.102 oder 100.396.104) löscht die Z-Buchung. Ein
+erneut abgefragt. Für die Statusabfrage gilt dieselbe Entscheidung wie für
+den Rücklauf. Unter anderem bleibt `100.396.104` geschützt, weil Hobex
+den Abbruch nur vermutet. Ein
 laufender, erfolgreicher, unbekannter oder nicht erreichbarer Zahlungsstatus
 hält die Sperre aufrecht. Ein Erfolg wird weiterhin über den bestehenden
 Zahlungsrücklauf bestätigt. Ein ausbleibender Rücklauf bei bereits
@@ -50,7 +59,10 @@ weitere Belegungsabfrage läuft keine Bereinigung. Ein Gast erhält bis zur
 Klärung den Hinweis, den Vermieter zu kontaktieren.
 
 Der bestehende asynchrone Hook in `payment2.htm` gilt für Kartenzahlungen
-(VISA, MASTER, MAESTRO, VPAY, AMEX). Andere Zahlungsarten werden vorsorglich
+(VISA, MASTER, MAESTRO, VPAY, AMEX) und den PayPal-Button im Standardpartial.
+Bei PayPal führt erst das Absenden des Virtual-Account-Formulars zur
+Vorprüfung. Zurückgehen vor dem Absenden gibt die temporäre Buchung frei.
+PayPal-Partials ohne diese Anbindung und andere Zahlungsarten werden vorsorglich
 bereits unmittelbar vor Ausgabe ihres Checkouts geschützt, weil das aktuelle
 Partial dort keine entsprechende Vorprüfung einbindet. Das ist eine bewusst
 frühere Sperre; ein unbenutztes Formular dieser Zahlungsarten lässt sich nicht

@@ -64,7 +64,7 @@
                         .css('height', '40px')
                     $('.wpwl-apple-pay-button').css('-webkit-appearance', '-apple-pay-button !important')
                 },
-                onBeforeSubmitCardPromise : function () {
+                onBeforeSubmitCardPromise: function () {
                     return $.request('onCheckBooking', {
                         data: { transactionId: transactionId, bookingId: bookingId }
                     }).then(function (resp) {
@@ -75,6 +75,9 @@
                     });
                 }
             }
+
+            if (brand === 'PAYPAL')
+                window.wpwlOptions.onBeforeSubmitVirtualAccountPromise = window.wpwlOptions.onBeforeSubmitCardPromise
 
             if (brand !== 'APPLEPAY')
                 return
