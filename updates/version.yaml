@@ -1161,3 +1161,9 @@
 
 3.11.10:
     - Zahlungsablauf bei Onlinebuchungen verbessert.
+
+3.11.11:
+    - Mehrfaches Absenden von Buchungen und Anfragen verhindert
+    - Buchungsabschluss und Belegungsimport je Unterkunft synchronisiert
+    - Gleichzeitigen Versand derselben Buchung an Feondi abgesichert
+    - update94.php

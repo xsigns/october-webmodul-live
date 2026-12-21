@@ -2,11 +2,11 @@
     <button id="btnback" class="fewo-btnzurueck" data-request="{{ __SELF__ }}::onTabChange" data-request-data="tabid:2">{{ labels.btnzurueck }}</button>
 
     {% if btnbuchen != '' %}
-        <button id="btnweiter6" class="fewo-btnweiter fewo-btnend" onclick="$('.fewo-btnend').hide();" data-request="{{ __SELF__ }}::onBtnBuchen" data-request-data="btype: 'B'">{{ btnbuchen }}</button>
+        <button id="btnweiter6" class="fewo-btnweiter fewo-btnend" type="button" data-attach-loading data-request="{{ __SELF__ }}::onBtnBuchen" data-request-data="btype: 'B'">{{ btnbuchen }}</button>
     {% endif %}
 
     {% if btnanfragen != '' %}
-        <button id="btnweiter6" class="fewo-btnweiter fewo-btnend" onclick="$('.fewo-btnend').hide();" data-request="{{ __SELF__ }}::onBtnBuchen" data-request-data="btype: 'A'">{{ btnanfragen }}</button>
+        <button id="btnweiter6" class="fewo-btnweiter fewo-btnend" type="button" data-attach-loading data-request="{{ __SELF__ }}::onBtnBuchen" data-request-data="btype: 'A'">{{ btnanfragen }}</button>
     {% endif %}
 {% else %}
     {% for pay in payments %}
@@ -19,5 +19,5 @@
     {% endfor %}
 
     <button id="btnback" class="fewo-btnzurueck" data-request="{{ __SELF__ }}::onTabChange" data-request-data="tabid:2">{{ labels.btnzurueck }}</button>
-    <button id="btnweiter7" class="fewo-btnweiter" data-request="{{ __SELF__ }}::onBtnZahlen" data-request-success="window.fewoShowPaymentStep(data)">{{ btnbuchen }}</button>
+    <button id="btnweiter7" type="button" data-attach-loading class="fewo-btnweiter" data-request="{{ __SELF__ }}::onBtnZahlen" data-request-success="window.fewoShowPaymentStep(data)">{{ btnbuchen }}</button>
 {% endif %}

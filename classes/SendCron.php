@@ -159,7 +159,7 @@ class SendCron
             }
             catch (\Exception $exception)
             {
-                Logger::quickLog(self::$modulename, 'Status-E-Mail konnte nicht an CC E-Mailadresse versendet werden: ', $exception->getMessage());
+                Logger::quickLog(self::$modulename, 'Status-E-Mail konnte nicht an CC E-Mailadresse versendet werden:', $exception);
             }
         }
 
