@@ -1167,3 +1167,6 @@
     - Buchungsabschluss und Belegungsimport je Unterkunft synchronisiert
     - Gleichzeitigen Versand derselben Buchung an Feondi abgesichert
     - update94.php
+
+3.11.12:
+    - Die Gesamtsumme in der deutschen Zahlungsbestätigung enthält jetzt die Kurtaxe.
